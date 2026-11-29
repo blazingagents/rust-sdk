@@ -29,7 +29,7 @@ fn text(body: &str) -> ResponseTemplate {
 async fn completion_sends_the_prompt_and_returns_the_text() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/generation"))
+        .and(path("/v1/turns/agents/ag_1/generation"))
         .respond_with(text("Hello there"))
         .mount(&server)
         .await;
@@ -165,7 +165,7 @@ fn object_schemas_derive_from_the_type() {
 async fn completion_stream_yields_deltas_and_the_final_text() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/generation"))
+        .and(path("/v1/turns/agents/ag_1/generation"))
         .respond_with(text("Hello, wörld"))
         .mount(&server)
         .await;
@@ -422,7 +422,7 @@ async fn a_buffered_completion_is_not_cut_off_by_the_timeout_once_headers_arrive
 async fn every_generation_call_sends_user_id_and_metadata() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/generation"))
+        .and(path("/v1/turns/agents/ag_1/generation"))
         .respond_with(text(r#"{"priority": 2, "summary": "late"}"#))
         .mount(&server)
         .await;
@@ -579,7 +579,7 @@ async fn streams_expose_their_meta_and_debug() {
 async fn a_rejected_generation_is_an_api_error() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/generation"))
+        .and(path("/v1/turns/agents/ag_1/generation"))
         .respond_with(api_error(404, "not_found", "Agent not found."))
         .mount(&server)
         .await;

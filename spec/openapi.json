@@ -21106,7 +21106,7 @@
         ]
       }
     },
-    "/v1/agents/{agentId}/generation": {
+    "/v1/turns/agents/{agentId}/generation": {
       "post": {
         "x-access": "run",
         "x-scope": "end-user",
@@ -21712,381 +21712,6 @@
             "DashboardJwt": []
           }
         ]
-      },
-      "post": {
-        "x-access": "run",
-        "x-scope": "end-user",
-        "operationId": "createSessionTurn",
-        "tags": [
-          "sessions"
-        ],
-        "summary": "Create a session and run the first turn",
-        "description": "Starts a session and runs its first turn. The new session's URL is in the `Location` header. A rejected request creates no session; a turn that fails while running still leaves a session you can continue. The session saves the agent configuration selected for its first turn and uses it for subsequent turns. `trigger: \"regenerate-message\"` is not allowed here. Send exactly one of `messages` or `promptId`; `variables` is allowed only with `promptId`. The answer streams back as an AI SDK UI message stream. A failure before the stream starts returns a JSON error. Once the stream has started, a failure arrives as an error chunk; the turn still counts toward usage, and the conversation is left as it was.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^ag_[0-9A-Za-z]{16}$",
-              "description": "ID of the agent."
-            },
-            "required": true,
-            "description": "ID of the agent.",
-            "name": "agentId",
-            "in": "path"
-          },
-          {
-            "$ref": "#/components/parameters/X-Client-Request-Id"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "example": {
-                "messages": [
-                  {
-                    "id": "msg_client_1",
-                    "role": "user",
-                    "parts": [
-                      {
-                        "type": "text",
-                        "text": "How do I reset my password?"
-                      }
-                    ]
-                  }
-                ],
-                "userId": "user_42",
-                "metadata": {
-                  "plan": "pro"
-                }
-              },
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "messages": {
-                    "type": "array",
-                    "items": {},
-                    "minItems": 1,
-                    "description": "Ordered messages for one Turn, each an AI SDK `UIMessage` with `role: \"user\"`, an `id`, and non-empty `parts`. Parts can be text, or `file` parts with an `image/*` media type and a base64 `data:` URL. Send either `messages` or `promptId`."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "pattern": "^prompt_[0-9A-Za-z]{16}$",
-                    "description": "ID of a saved prompt to send instead of `messages`."
-                  },
-                  "variables": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": "string"
-                    },
-                    "description": "Values for the saved prompt's variables. Allowed only with `promptId`, and must name exactly the prompt's variables."
-                  },
-                  "trigger": {
-                    "type": "string",
-                    "enum": [
-                      "submit-message",
-                      "regenerate-message"
-                    ],
-                    "default": "submit-message",
-                    "description": "`submit-message` (the default) sends a new message. `regenerate-message` generates the answer again and is allowed only when continuing a session."
-                  },
-                  "messageId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "With `regenerate-message`, the message to cut the conversation back to before the answer is generated again."
-                  },
-                  "userId": {
-                    "type": "string",
-                    "default": "",
-                    "description": "Your end user's ID. Starting a session records it on the session, and every turn in that session keeps the session's end user."
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": {},
-                    "description": "Your own key-value data. Recorded on a new session and on the turn's usage. An omitted value records the session's metadata on the turn's usage. At most 128 KiB as JSON."
-                  },
-                  "functions": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "description": {
-                          "type": "string"
-                        },
-                        "inputSchema": {
-                          "type": "object"
-                        }
-                      },
-                      "required": [
-                        "description",
-                        "inputSchema"
-                      ],
-                      "type": "object"
-                    },
-                    "description": "Caller-local functions the model may call during this turn, keyed by name; each entry has a `description` and a JSON Schema `inputSchema`. Your backend claims and answers each call through the function-call endpoints."
-                  }
-                },
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Server-sent events, each carrying one AI SDK UI message chunk",
-            "headers": {
-              "X-BA-Turn-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^turn_[0-9A-Za-z]{16}$",
-                  "description": "ID of the turn this response runs; pass it to Stop to cancel the turn",
-                  "example": "turn_8Hq2Lx5Vb7Nc3Rt1"
-                },
-                "required": true,
-                "description": "ID of the turn this response runs; pass it to Stop to cancel the turn"
-              },
-              "Location": {
-                "schema": {
-                  "type": "string",
-                  "description": "URL of the new session",
-                  "example": "/v1/agents/ag_4kP9sT2vXq7LmN3a/sessions/ss_6Rt2Mw8KqZ4Nc1Hp"
-                },
-                "required": true,
-                "description": "URL of the new session"
-              },
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            },
-            "content": {
-              "text/event-stream": {
-                "schema": {
-                  "$ref": "#/components/schemas/TurnStreamChunk"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request is invalid",
-            "x-error-codes": [
-              "invalid_request",
-              "validation_failed",
-              "provider_required",
-              "prompt_variable_missing",
-              "prompt_variable_unknown",
-              "mcp_connection_discovery_failed"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "401": {
-            "description": "The credential is missing or invalid",
-            "x-error-codes": [
-              "unauthorized"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "402": {
-            "description": "An active subscription or usage credit is required",
-            "x-error-codes": [
-              "subscription_required",
-              "usage_credit_required",
-              "merchant_subscription_required",
-              "merchant_balance_required"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "403": {
-            "description": "The caller is not allowed to make this request",
-            "x-error-codes": [
-              "forbidden",
-              "merchant_customer_unmapped"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "404": {
-            "description": "The resource was not found",
-            "x-error-codes": [
-              "not_found",
-              "provider_not_found",
-              "workspace_not_found"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "409": {
-            "description": "The request conflicts with the resource's current state",
-            "x-error-codes": [
-              "agent_disabled",
-              "agent_deleting",
-              "tenant_deleting",
-              "mcp_connection_needs_auth"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "x-error-codes": [
-              "rate_limited",
-              "model_spending_limit_exceeded"
-            ],
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
-                  "example": 30
-                },
-                "required": false,
-                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
-              },
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "The request failed on our side",
-            "x-error-codes": [
-              "internal"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "502": {
-            "description": "An upstream service failed",
-            "x-error-codes": [
-              "internal",
-              "mcp_connection_discovery_failed"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "503": {
-            "description": "The service is temporarily unavailable",
-            "x-error-codes": [
-              "service_unavailable",
-              "internal",
-              "merchant_eligibility_unavailable"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "ApiKey": []
-          },
-          {
-            "ApiKey": [],
-            "EndUserScope": []
-          },
-          {
-            "DashboardJwt": []
-          }
-        ]
       }
     },
     "/v1/sessions/latest": {
@@ -22559,394 +22184,6 @@
             "x-error-codes": [
               "service_unavailable",
               "internal"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "ApiKey": []
-          },
-          {
-            "ApiKey": [],
-            "EndUserScope": []
-          },
-          {
-            "DashboardJwt": []
-          }
-        ]
-      },
-      "post": {
-        "x-access": "run",
-        "x-scope": "end-user",
-        "operationId": "resumeSessionTurn",
-        "tags": [
-          "sessions"
-        ],
-        "summary": "Resume a session with the next turn",
-        "description": "Continues a session with a new turn. A session that does not exist or was deleted returns `404`; it is never created. The session keeps its saved agent configuration. To generate an answer again, set `trigger: \"regenerate-message\"` and optionally `messageId`; the conversation is cut back to that message (by default, the last answer) and the answer is generated again, and a failed regeneration keeps the previous answer. An ordinary submission containing any message ID already in accepted history returns `409 message_id_conflict` before model or tool work, including when its text changes or its batch also contains new IDs. Regeneration can reuse existing IDs. Returns `409 session_busy` while another turn is running or a tool approval is waiting for a decision. A turn that stopped responding keeps the session busy for up to a minute. Once it is clear that the turn stopped, the request returns `409 session_turn_unresponsive` with a `Retry-After` header that says when to send it again. A session with no saved history state whose messages pass 4 MiB outside image attachments, or 8 MiB in all, returns `409 session_history_too_large`; continue in a new session. Send exactly one of `messages` or `promptId`; `variables` is allowed only with `promptId`. The answer streams back as an AI SDK UI message stream. A failure before the stream starts returns a JSON error. Once the stream has started, a failure arrives as an error chunk; the turn still counts toward usage, and the conversation is left as it was.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^ag_[0-9A-Za-z]{16}$",
-              "description": "ID of the agent."
-            },
-            "required": true,
-            "description": "ID of the agent.",
-            "name": "agentId",
-            "in": "path"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^ss_[0-9A-Za-z]{16}$",
-              "description": "ID of the session."
-            },
-            "required": true,
-            "description": "ID of the session.",
-            "name": "sessionId",
-            "in": "path"
-          },
-          {
-            "$ref": "#/components/parameters/X-Client-Request-Id"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "example": {
-                "messages": [
-                  {
-                    "id": "msg_client_2",
-                    "role": "user",
-                    "parts": [
-                      {
-                        "type": "text",
-                        "text": "What if I no longer have my email?"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "messages": {
-                    "type": "array",
-                    "items": {},
-                    "minItems": 1,
-                    "description": "Ordered messages for one Turn, each an AI SDK `UIMessage` with `role: \"user\"`, an `id`, and non-empty `parts`. Parts can be text, or `file` parts with an `image/*` media type and a base64 `data:` URL. Send either `messages` or `promptId`."
-                  },
-                  "promptId": {
-                    "type": "string",
-                    "pattern": "^prompt_[0-9A-Za-z]{16}$",
-                    "description": "ID of a saved prompt to send instead of `messages`."
-                  },
-                  "variables": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": "string"
-                    },
-                    "description": "Values for the saved prompt's variables. Allowed only with `promptId`, and must name exactly the prompt's variables."
-                  },
-                  "trigger": {
-                    "type": "string",
-                    "enum": [
-                      "submit-message",
-                      "regenerate-message"
-                    ],
-                    "default": "submit-message",
-                    "description": "`submit-message` (the default) sends a new message. `regenerate-message` generates the answer again and is allowed only when continuing a session."
-                  },
-                  "messageId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "With `regenerate-message`, the message to cut the conversation back to before the answer is generated again."
-                  },
-                  "userId": {
-                    "type": "string",
-                    "default": "",
-                    "description": "Your end user's ID. Starting a session records it on the session, and every turn in that session keeps the session's end user."
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": {},
-                    "description": "Your own key-value data. Recorded on a new session and on the turn's usage. An omitted value records the session's metadata on the turn's usage. At most 128 KiB as JSON."
-                  },
-                  "functions": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "description": {
-                          "type": "string"
-                        },
-                        "inputSchema": {
-                          "type": "object"
-                        }
-                      },
-                      "required": [
-                        "description",
-                        "inputSchema"
-                      ],
-                      "type": "object"
-                    },
-                    "description": "Caller-local functions the model may call during this turn, keyed by name; each entry has a `description` and a JSON Schema `inputSchema`. Your backend claims and answers each call through the function-call endpoints."
-                  }
-                },
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Server-sent events, each carrying one AI SDK UI message chunk",
-            "headers": {
-              "X-BA-Turn-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^turn_[0-9A-Za-z]{16}$",
-                  "description": "ID of the turn this response runs; pass it to Stop to cancel the turn",
-                  "example": "turn_8Hq2Lx5Vb7Nc3Rt1"
-                },
-                "required": true,
-                "description": "ID of the turn this response runs; pass it to Stop to cancel the turn"
-              },
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            },
-            "content": {
-              "text/event-stream": {
-                "schema": {
-                  "$ref": "#/components/schemas/TurnStreamChunk"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request is invalid",
-            "x-error-codes": [
-              "invalid_request",
-              "validation_failed",
-              "provider_required",
-              "prompt_variable_missing",
-              "prompt_variable_unknown",
-              "mcp_connection_discovery_failed"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "401": {
-            "description": "The credential is missing or invalid",
-            "x-error-codes": [
-              "unauthorized"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "402": {
-            "description": "An active subscription or usage credit is required",
-            "x-error-codes": [
-              "subscription_required",
-              "usage_credit_required",
-              "merchant_subscription_required",
-              "merchant_balance_required"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "403": {
-            "description": "The caller is not allowed to make this request",
-            "x-error-codes": [
-              "forbidden",
-              "merchant_customer_unmapped"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "404": {
-            "description": "The resource was not found",
-            "x-error-codes": [
-              "not_found",
-              "provider_not_found",
-              "message_not_found",
-              "workspace_not_found"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "409": {
-            "description": "The request conflicts with the resource's current state",
-            "x-error-codes": [
-              "agent_disabled",
-              "agent_deleting",
-              "session_busy",
-              "session_turn_unresponsive",
-              "session_history_too_large",
-              "message_id_conflict",
-              "tenant_deleting",
-              "mcp_connection_needs_auth"
-            ],
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
-                  "example": 30
-                },
-                "required": false,
-                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
-              },
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "x-error-codes": [
-              "rate_limited",
-              "model_spending_limit_exceeded"
-            ],
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
-                  "example": 30
-                },
-                "required": false,
-                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
-              },
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "The request failed on our side",
-            "x-error-codes": [
-              "internal"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "502": {
-            "description": "An upstream service failed",
-            "x-error-codes": [
-              "internal",
-              "mcp_connection_discovery_failed"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
-          "503": {
-            "description": "The service is temporarily unavailable",
-            "x-error-codes": [
-              "service_unavailable",
-              "internal",
-              "merchant_eligibility_unavailable"
             ],
             "content": {
               "application/json": {
@@ -24129,7 +23366,7 @@
         ]
       }
     },
-    "/v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue": {
+    "/v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue": {
       "post": {
         "x-access": "run",
         "x-scope": "end-user",
@@ -25036,6 +24273,773 @@
             "x-error-codes": [
               "service_unavailable",
               "internal"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "ApiKey": [],
+            "EndUserScope": []
+          },
+          {
+            "DashboardJwt": []
+          }
+        ]
+      }
+    },
+    "/v1/turns/agents/{agentId}/sessions": {
+      "post": {
+        "x-access": "run",
+        "x-scope": "end-user",
+        "operationId": "createSessionTurn",
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Create a session and run the first turn",
+        "description": "Starts a session and runs its first turn. The new session's URL is in the `Location` header. A rejected request creates no session; a turn that fails while running still leaves a session you can continue. The session saves the agent configuration selected for its first turn and uses it for subsequent turns. `trigger: \"regenerate-message\"` is not allowed here. Send exactly one of `messages` or `promptId`; `variables` is allowed only with `promptId`. The answer streams back as an AI SDK UI message stream. A failure before the stream starts returns a JSON error. Once the stream has started, a failure arrives as an error chunk; the turn still counts toward usage, and the conversation is left as it was.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^ag_[0-9A-Za-z]{16}$",
+              "description": "ID of the agent."
+            },
+            "required": true,
+            "description": "ID of the agent.",
+            "name": "agentId",
+            "in": "path"
+          },
+          {
+            "$ref": "#/components/parameters/X-Client-Request-Id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "messages": [
+                  {
+                    "id": "msg_client_1",
+                    "role": "user",
+                    "parts": [
+                      {
+                        "type": "text",
+                        "text": "How do I reset my password?"
+                      }
+                    ]
+                  }
+                ],
+                "userId": "user_42",
+                "metadata": {
+                  "plan": "pro"
+                }
+              },
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "messages": {
+                    "type": "array",
+                    "items": {},
+                    "minItems": 1,
+                    "description": "Ordered messages for one Turn, each an AI SDK `UIMessage` with `role: \"user\"`, an `id`, and non-empty `parts`. Parts can be text, or `file` parts with an `image/*` media type and a base64 `data:` URL. Send either `messages` or `promptId`."
+                  },
+                  "promptId": {
+                    "type": "string",
+                    "pattern": "^prompt_[0-9A-Za-z]{16}$",
+                    "description": "ID of a saved prompt to send instead of `messages`."
+                  },
+                  "variables": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Values for the saved prompt's variables. Allowed only with `promptId`, and must name exactly the prompt's variables."
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "enum": [
+                      "submit-message",
+                      "regenerate-message"
+                    ],
+                    "default": "submit-message",
+                    "description": "`submit-message` (the default) sends a new message. `regenerate-message` generates the answer again and is allowed only when continuing a session."
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "With `regenerate-message`, the message to cut the conversation back to before the answer is generated again."
+                  },
+                  "userId": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Your end user's ID. Starting a session records it on the session, and every turn in that session keeps the session's end user."
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Your own key-value data. Recorded on a new session and on the turn's usage. An omitted value records the session's metadata on the turn's usage. At most 128 KiB as JSON."
+                  },
+                  "functions": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "description": {
+                          "type": "string"
+                        },
+                        "inputSchema": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "description",
+                        "inputSchema"
+                      ],
+                      "type": "object"
+                    },
+                    "description": "Caller-local functions the model may call during this turn, keyed by name; each entry has a `description` and a JSON Schema `inputSchema`. Your backend claims and answers each call through the function-call endpoints."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Server-sent events, each carrying one AI SDK UI message chunk",
+            "headers": {
+              "X-BA-Turn-Id": {
+                "schema": {
+                  "type": "string",
+                  "pattern": "^turn_[0-9A-Za-z]{16}$",
+                  "description": "ID of the turn this response runs; pass it to Stop to cancel the turn",
+                  "example": "turn_8Hq2Lx5Vb7Nc3Rt1"
+                },
+                "required": true,
+                "description": "ID of the turn this response runs; pass it to Stop to cancel the turn"
+              },
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "description": "URL of the new session",
+                  "example": "/v1/agents/ag_4kP9sT2vXq7LmN3a/sessions/ss_6Rt2Mw8KqZ4Nc1Hp"
+                },
+                "required": true,
+                "description": "URL of the new session"
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurnStreamChunk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "x-error-codes": [
+              "invalid_request",
+              "validation_failed",
+              "provider_required",
+              "prompt_variable_missing",
+              "prompt_variable_unknown",
+              "mcp_connection_discovery_failed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "401": {
+            "description": "The credential is missing or invalid",
+            "x-error-codes": [
+              "unauthorized"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "402": {
+            "description": "An active subscription or usage credit is required",
+            "x-error-codes": [
+              "subscription_required",
+              "usage_credit_required",
+              "merchant_subscription_required",
+              "merchant_balance_required"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "description": "The caller is not allowed to make this request",
+            "x-error-codes": [
+              "forbidden",
+              "merchant_customer_unmapped"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found",
+            "x-error-codes": [
+              "not_found",
+              "provider_not_found",
+              "workspace_not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the resource's current state",
+            "x-error-codes": [
+              "agent_disabled",
+              "agent_deleting",
+              "tenant_deleting",
+              "mcp_connection_needs_auth"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited",
+              "model_spending_limit_exceeded"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The request failed on our side",
+            "x-error-codes": [
+              "internal"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed",
+            "x-error-codes": [
+              "internal",
+              "mcp_connection_discovery_failed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable",
+            "x-error-codes": [
+              "service_unavailable",
+              "internal",
+              "merchant_eligibility_unavailable"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "ApiKey": [],
+            "EndUserScope": []
+          },
+          {
+            "DashboardJwt": []
+          }
+        ]
+      }
+    },
+    "/v1/turns/agents/{agentId}/sessions/{sessionId}": {
+      "post": {
+        "x-access": "run",
+        "x-scope": "end-user",
+        "operationId": "resumeSessionTurn",
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Resume a session with the next turn",
+        "description": "Continues a session with a new turn. A session that does not exist or was deleted returns `404`; it is never created. The session keeps its saved agent configuration. To generate an answer again, set `trigger: \"regenerate-message\"` and optionally `messageId`; the conversation is cut back to that message (by default, the last answer) and the answer is generated again, and a failed regeneration keeps the previous answer. An ordinary submission containing any message ID already in accepted history returns `409 message_id_conflict` before model or tool work, including when its text changes or its batch also contains new IDs. Regeneration can reuse existing IDs. Returns `409 session_busy` while another turn is running or a tool approval is waiting for a decision. A turn that stopped responding keeps the session busy for up to a minute. Once it is clear that the turn stopped, the request returns `409 session_turn_unresponsive` with a `Retry-After` header that says when to send it again. A session with no saved history state whose messages pass 4 MiB outside image attachments, or 8 MiB in all, returns `409 session_history_too_large`; continue in a new session. Send exactly one of `messages` or `promptId`; `variables` is allowed only with `promptId`. The answer streams back as an AI SDK UI message stream. A failure before the stream starts returns a JSON error. Once the stream has started, a failure arrives as an error chunk; the turn still counts toward usage, and the conversation is left as it was.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^ag_[0-9A-Za-z]{16}$",
+              "description": "ID of the agent."
+            },
+            "required": true,
+            "description": "ID of the agent.",
+            "name": "agentId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^ss_[0-9A-Za-z]{16}$",
+              "description": "ID of the session."
+            },
+            "required": true,
+            "description": "ID of the session.",
+            "name": "sessionId",
+            "in": "path"
+          },
+          {
+            "$ref": "#/components/parameters/X-Client-Request-Id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "messages": [
+                  {
+                    "id": "msg_client_2",
+                    "role": "user",
+                    "parts": [
+                      {
+                        "type": "text",
+                        "text": "What if I no longer have my email?"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "messages": {
+                    "type": "array",
+                    "items": {},
+                    "minItems": 1,
+                    "description": "Ordered messages for one Turn, each an AI SDK `UIMessage` with `role: \"user\"`, an `id`, and non-empty `parts`. Parts can be text, or `file` parts with an `image/*` media type and a base64 `data:` URL. Send either `messages` or `promptId`."
+                  },
+                  "promptId": {
+                    "type": "string",
+                    "pattern": "^prompt_[0-9A-Za-z]{16}$",
+                    "description": "ID of a saved prompt to send instead of `messages`."
+                  },
+                  "variables": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Values for the saved prompt's variables. Allowed only with `promptId`, and must name exactly the prompt's variables."
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "enum": [
+                      "submit-message",
+                      "regenerate-message"
+                    ],
+                    "default": "submit-message",
+                    "description": "`submit-message` (the default) sends a new message. `regenerate-message` generates the answer again and is allowed only when continuing a session."
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "With `regenerate-message`, the message to cut the conversation back to before the answer is generated again."
+                  },
+                  "userId": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Your end user's ID. Starting a session records it on the session, and every turn in that session keeps the session's end user."
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Your own key-value data. Recorded on a new session and on the turn's usage. An omitted value records the session's metadata on the turn's usage. At most 128 KiB as JSON."
+                  },
+                  "functions": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "description": {
+                          "type": "string"
+                        },
+                        "inputSchema": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "description",
+                        "inputSchema"
+                      ],
+                      "type": "object"
+                    },
+                    "description": "Caller-local functions the model may call during this turn, keyed by name; each entry has a `description` and a JSON Schema `inputSchema`. Your backend claims and answers each call through the function-call endpoints."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Server-sent events, each carrying one AI SDK UI message chunk",
+            "headers": {
+              "X-BA-Turn-Id": {
+                "schema": {
+                  "type": "string",
+                  "pattern": "^turn_[0-9A-Za-z]{16}$",
+                  "description": "ID of the turn this response runs; pass it to Stop to cancel the turn",
+                  "example": "turn_8Hq2Lx5Vb7Nc3Rt1"
+                },
+                "required": true,
+                "description": "ID of the turn this response runs; pass it to Stop to cancel the turn"
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurnStreamChunk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "x-error-codes": [
+              "invalid_request",
+              "validation_failed",
+              "provider_required",
+              "prompt_variable_missing",
+              "prompt_variable_unknown",
+              "mcp_connection_discovery_failed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "401": {
+            "description": "The credential is missing or invalid",
+            "x-error-codes": [
+              "unauthorized"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "402": {
+            "description": "An active subscription or usage credit is required",
+            "x-error-codes": [
+              "subscription_required",
+              "usage_credit_required",
+              "merchant_subscription_required",
+              "merchant_balance_required"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "403": {
+            "description": "The caller is not allowed to make this request",
+            "x-error-codes": [
+              "forbidden",
+              "merchant_customer_unmapped"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found",
+            "x-error-codes": [
+              "not_found",
+              "provider_not_found",
+              "message_not_found",
+              "workspace_not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the resource's current state",
+            "x-error-codes": [
+              "agent_disabled",
+              "agent_deleting",
+              "session_busy",
+              "session_turn_unresponsive",
+              "session_history_too_large",
+              "message_id_conflict",
+              "tenant_deleting",
+              "mcp_connection_needs_auth"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited",
+              "model_spending_limit_exceeded"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The request failed on our side",
+            "x-error-codes": [
+              "internal"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed",
+            "x-error-codes": [
+              "internal",
+              "mcp_connection_discovery_failed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable",
+            "x-error-codes": [
+              "service_unavailable",
+              "internal",
+              "merchant_eligibility_unavailable"
             ],
             "content": {
               "application/json": {

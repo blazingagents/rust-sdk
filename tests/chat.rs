@@ -64,7 +64,7 @@ fn new_session(events: &[&str]) -> ResponseTemplate {
 async fn chat_starts_a_session_and_yields_each_event() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(new_session(&[
             r#"{"type":"start"}"#,
             r#"{"type":"text-delta","delta":"hi"}"#,
@@ -100,7 +100,7 @@ async fn chat_starts_a_session_and_yields_each_event() {
 async fn a_relayed_browser_message_keeps_every_field() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(new_session(&[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
@@ -136,7 +136,7 @@ async fn a_relayed_browser_message_keeps_every_field() {
 async fn chat_continues_an_existing_session() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path(format!("/v1/agents/ag_1/sessions/{SESSION}")))
+        .and(path(format!("/v1/turns/agents/ag_1/sessions/{SESSION}")))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .expect(1)
         .mount(&server)
@@ -210,7 +210,7 @@ async fn continue_chat_sends_every_decision() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
         .and(path(format!(
-            "/v1/agents/ag_1/sessions/{SESSION}/tool-approvals/continue"
+            "/v1/turns/agents/ag_1/sessions/{SESSION}/tool-approvals/continue"
         )))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .mount(&server)
@@ -246,7 +246,7 @@ async fn functions_are_claimed_run_and_resolved_without_reaching_the_caller() {
     let call_path =
         format!("/v1/agents/ag_1/sessions/{SESSION}/function-calls/fc_0123456789abcdef");
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(new_session(&[
             r#"{"type":"start"}"#,
             r#"{"type":"data-ba-function-call","data":{"id":"fc_0123456789abcdef","name":"lookup_order","input":{"orderId":"o-1"},"deadlineAt":"2099-01-01T00:00:00Z"},"transient":true}"#,
@@ -391,7 +391,7 @@ async fn trailing_whitespace_after_the_last_event_ends_the_stream_normally() {
 async fn a_message_batch_is_sent_in_order() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(new_session(&[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
@@ -422,7 +422,7 @@ async fn a_message_batch_is_sent_in_order() {
 async fn chat_runs_a_saved_prompt_for_an_end_user() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(new_session(&[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
@@ -451,7 +451,7 @@ async fn chat_runs_a_saved_prompt_for_an_end_user() {
 async fn regenerate_streams_in_the_existing_session() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path(format!("/v1/agents/ag_1/sessions/{SESSION}")))
+        .and(path(format!("/v1/turns/agents/ag_1/sessions/{SESSION}")))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
@@ -496,7 +496,7 @@ async fn regenerate_streams_in_the_existing_session() {
 async fn regenerate_runs_a_saved_prompt() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path(format!("/v1/agents/ag_1/sessions/{SESSION}")))
+        .and(path(format!("/v1/turns/agents/ag_1/sessions/{SESSION}")))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
@@ -517,13 +517,13 @@ async fn regenerate_runs_a_saved_prompt() {
 async fn regenerate_and_continue_chat_declare_their_functions() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path(format!("/v1/agents/ag_1/sessions/{SESSION}")))
+        .and(path(format!("/v1/turns/agents/ag_1/sessions/{SESSION}")))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .mount(&server)
         .await;
     Mock::given(method("POST"))
         .and(path(format!(
-            "/v1/agents/ag_1/sessions/{SESSION}/tool-approvals/continue"
+            "/v1/turns/agents/ag_1/sessions/{SESSION}/tool-approvals/continue"
         )))
         .respond_with(sse(200, &[r#"{"type":"start"}"#]))
         .mount(&server)
@@ -556,7 +556,7 @@ async fn regenerate_and_continue_chat_declare_their_functions() {
 async fn a_rejected_turn_is_an_api_error() {
     let (server, client) = mock().await;
     Mock::given(method("POST"))
-        .and(path(format!("/v1/agents/ag_1/sessions/{SESSION}")))
+        .and(path(format!("/v1/turns/agents/ag_1/sessions/{SESSION}")))
         .respond_with(api_error(409, "session_busy", "A turn is already running."))
         .mount(&server)
         .await;
