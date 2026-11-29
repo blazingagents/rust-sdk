@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The SDK sends the four Turn operations under `/v1/turns/`. Chat create, chat resume, the tool approval continuation and generation use these paths, and the other Session routes keep theirs. The SDK needs a platform that serves the new paths.
+
+  | Operation | Old path | New path |
+  | --- | --- | --- |
+  | Chat create | `POST /v1/agents/{agentId}/sessions` | `POST /v1/turns/agents/{agentId}/sessions` |
+  | Chat resume | `POST /v1/agents/{agentId}/sessions/{sessionId}` | `POST /v1/turns/agents/{agentId}/sessions/{sessionId}` |
+  | Tool approval continuation | `POST /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` | `POST /v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` |
+  | Generation | `POST /v1/agents/{agentId}/generation` | `POST /v1/turns/agents/{agentId}/generation` |
+
 ## 0.14.0 (2026-11-28)
 
 ### Added

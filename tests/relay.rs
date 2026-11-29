@@ -103,8 +103,12 @@ async fn mount(server: &wiremock::MockServer, verb: &str, route: String, reply: 
         .await;
 }
 
-fn sessions_path() -> String {
-    format!("/v1/agents/{AGENT}/sessions")
+fn turn_sessions_path() -> String {
+    format!("/v1/turns/agents/{AGENT}/sessions")
+}
+
+fn turn_session_path(tail: &str) -> String {
+    format!("/v1/turns/agents/{AGENT}/sessions/{SESSION}{tail}")
 }
 
 fn session_path(tail: &str) -> String {
@@ -118,7 +122,7 @@ fn error_code(body: &Value) -> &str {
 #[tokio::test]
 async fn a_chat_without_a_session_starts_one_as_the_signed_in_user() {
     let (server, client) = mock().await;
-    mount(&server, "POST", sessions_path(), new_session()).await;
+    mount(&server, "POST", turn_sessions_path(), new_session()).await;
     let relay = signed_in(client);
 
     let response = relay
@@ -146,7 +150,7 @@ async fn a_chat_without_a_session_starts_one_as_the_signed_in_user() {
     assert_eq!(headers["x-request-id"], "req-chat");
     let sent = requests(&server).await;
     assert_eq!(sent.len(), 1);
-    assert_eq!(sent[0].url.path(), sessions_path());
+    assert_eq!(sent[0].url.path(), turn_sessions_path());
     assert_eq!(sent[0].headers.get(SCOPE).unwrap(), "user-a");
     assert_eq!(
         json_body(&sent[0]),
@@ -161,7 +165,7 @@ async fn a_chat_without_a_session_starts_one_as_the_signed_in_user() {
 #[tokio::test]
 async fn a_chat_with_a_session_continues_it_and_a_regeneration_cuts_back_to_its_message() {
     let (server, client) = mock().await;
-    mount(&server, "POST", session_path(""), events(200)).await;
+    mount(&server, "POST", turn_session_path(""), events(200)).await;
     let relay = signed_in(client);
 
     let resumed = relay
@@ -186,7 +190,7 @@ async fn a_chat_with_a_session_continues_it_and_a_regeneration_cuts_back_to_its_
     let sent = requests(&server).await;
     assert_eq!(sent.len(), 2);
     for request in &sent {
-        assert_eq!(request.url.path(), session_path(""));
+        assert_eq!(request.url.path(), turn_session_path(""));
         assert_eq!(request.headers.get(SCOPE).unwrap(), "user-a");
     }
     assert_eq!(
@@ -211,8 +215,8 @@ async fn a_chat_with_a_session_continues_it_and_a_regeneration_cuts_back_to_its_
 #[tokio::test]
 async fn the_context_functions_ride_along_on_every_turn_request() {
     let (server, client) = mock().await;
-    mount(&server, "POST", sessions_path(), new_session()).await;
-    mount(&server, "POST", session_path(""), events(200)).await;
+    mount(&server, "POST", turn_sessions_path(), new_session()).await;
+    mount(&server, "POST", turn_session_path(""), events(200)).await;
     let relay = ChatRelay::new(client, |_request| async {
         Ok(Some(
             RelayContext::new(AGENT, "user-a").functions(lookup_order()),
@@ -278,7 +282,7 @@ async fn an_approval_round_continues_the_turn_with_the_last_steps_decisions() {
     mount(
         &server,
         "POST",
-        session_path("/tool-approvals/continue"),
+        turn_session_path("/tool-approvals/continue"),
         events(200),
     )
     .await;
@@ -309,7 +313,7 @@ async fn an_approval_round_continues_with_the_context_functions() {
     mount(
         &server,
         "POST",
-        session_path("/tool-approvals/continue"),
+        turn_session_path("/tool-approvals/continue"),
         events(200),
     )
     .await;
@@ -815,7 +819,7 @@ async fn a_new_session_without_its_location_is_a_stream_error_that_relays_no_eve
         )
         .insert_header("x-ba-turn-id", TURN)
         .insert_header("x-request-id", "req-chat");
-    mount(&server, "POST", sessions_path(), reply).await;
+    mount(&server, "POST", turn_sessions_path(), reply).await;
     let relay = ChatRelay::new(client, |_request| async {
         Ok(Some(
             RelayContext::new(AGENT, "user-a").functions(lookup_order()),
@@ -847,7 +851,7 @@ async fn a_stream_that_fails_after_its_headers_fails_the_body() {
             "text/event-stream",
         )
         .insert_header("x-ba-turn-id", TURN);
-    mount(&server, "POST", session_path(""), reply).await;
+    mount(&server, "POST", turn_session_path(""), reply).await;
     let relay = signed_in(client);
 
     let response = relay

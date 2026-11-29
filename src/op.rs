@@ -29,8 +29,6 @@ pub(crate) enum Op<'a> {
     DisableAgent { agent_id: &'a str },
     /// `POST /v1/agents/{agentId}/enable` (`enableAgent`)
     EnableAgent { agent_id: &'a str },
-    /// `POST /v1/agents/{agentId}/generation` (`generate`)
-    Generate { agent_id: &'a str },
     /// `GET /v1/agents/{agentId}/mcp-attachments` (`listAgentMcpAttachments`)
     ListAgentMcpAttachments { agent_id: &'a str },
     /// `PATCH /v1/agents/{agentId}/mcp-attachments/{mcpConnectionId}` (`updateAgentMcpAttachment`)
@@ -59,8 +57,6 @@ pub(crate) enum Op<'a> {
     },
     /// `GET /v1/agents/{agentId}/sessions` (`listSessions`)
     ListSessions { agent_id: &'a str },
-    /// `POST /v1/agents/{agentId}/sessions` (`createSessionTurn`)
-    CreateSessionTurn { agent_id: &'a str },
     /// `DELETE /v1/agents/{agentId}/sessions/{sessionId}` (`deleteSession`)
     DeleteSession {
         agent_id: &'a str,
@@ -68,11 +64,6 @@ pub(crate) enum Op<'a> {
     },
     /// `GET /v1/agents/{agentId}/sessions/{sessionId}` (`getSession`)
     GetSession {
-        agent_id: &'a str,
-        session_id: &'a str,
-    },
-    /// `POST /v1/agents/{agentId}/sessions/{sessionId}` (`resumeSessionTurn`)
-    ResumeSessionTurn {
         agent_id: &'a str,
         session_id: &'a str,
     },
@@ -115,11 +106,6 @@ pub(crate) enum Op<'a> {
     },
     /// `GET /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals` (`listToolApprovals`)
     ListToolApprovals {
-        agent_id: &'a str,
-        session_id: &'a str,
-    },
-    /// `POST /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` (`continueToolApprovals`)
-    ContinueToolApprovals {
         agent_id: &'a str,
         session_id: &'a str,
     },
@@ -201,6 +187,20 @@ pub(crate) enum Op<'a> {
     CancelTaskRun { task_id: &'a str, run_id: &'a str },
     /// `GET /v1/tasks/{taskId}/runs/{runId}/messages` (`listTaskRunMessages`)
     ListTaskRunMessages { task_id: &'a str, run_id: &'a str },
+    /// `POST /v1/turns/agents/{agentId}/generation` (`generate`)
+    Generate { agent_id: &'a str },
+    /// `POST /v1/turns/agents/{agentId}/sessions` (`createSessionTurn`)
+    CreateSessionTurn { agent_id: &'a str },
+    /// `POST /v1/turns/agents/{agentId}/sessions/{sessionId}` (`resumeSessionTurn`)
+    ResumeSessionTurn {
+        agent_id: &'a str,
+        session_id: &'a str,
+    },
+    /// `POST /v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` (`continueToolApprovals`)
+    ContinueToolApprovals {
+        agent_id: &'a str,
+        session_id: &'a str,
+    },
     /// `GET /v1/usage` (`getUsage`)
     GetUsage,
     /// `POST /v1/usage/sessions` (`getSessionUsage`)
@@ -229,7 +229,6 @@ impl Operation for Op<'_> {
             Op::UploadAgentAvatar { .. } => "uploadAgentAvatar",
             Op::DisableAgent { .. } => "disableAgent",
             Op::EnableAgent { .. } => "enableAgent",
-            Op::Generate { .. } => "generate",
             Op::ListAgentMcpAttachments { .. } => "listAgentMcpAttachments",
             Op::UpdateAgentMcpAttachment { .. } => "updateAgentMcpAttachment",
             Op::ListMemories { .. } => "listMemories",
@@ -238,10 +237,8 @@ impl Operation for Op<'_> {
             Op::GetMemory { .. } => "getMemory",
             Op::UpdateMemory { .. } => "updateMemory",
             Op::ListSessions { .. } => "listSessions",
-            Op::CreateSessionTurn { .. } => "createSessionTurn",
             Op::DeleteSession { .. } => "deleteSession",
             Op::GetSession { .. } => "getSession",
-            Op::ResumeSessionTurn { .. } => "resumeSessionTurn",
             Op::ForkSession { .. } => "forkSession",
             Op::ClaimChatFunctionCall { .. } => "claimChatFunctionCall",
             Op::ResolveChatFunctionCall { .. } => "resolveChatFunctionCall",
@@ -250,7 +247,6 @@ impl Operation for Op<'_> {
             Op::ListSessionMessages { .. } => "listSessionMessages",
             Op::StopSessionTurn { .. } => "stopSessionTurn",
             Op::ListToolApprovals { .. } => "listToolApprovals",
-            Op::ContinueToolApprovals { .. } => "continueToolApprovals",
             Op::ListSkills { .. } => "listSkills",
             Op::CreateSkill { .. } => "createSkill",
             Op::UploadSkill { .. } => "uploadSkill",
@@ -281,6 +277,10 @@ impl Operation for Op<'_> {
             Op::GetTaskRun { .. } => "getTaskRun",
             Op::CancelTaskRun { .. } => "cancelTaskRun",
             Op::ListTaskRunMessages { .. } => "listTaskRunMessages",
+            Op::Generate { .. } => "generate",
+            Op::CreateSessionTurn { .. } => "createSessionTurn",
+            Op::ResumeSessionTurn { .. } => "resumeSessionTurn",
+            Op::ContinueToolApprovals { .. } => "continueToolApprovals",
             Op::GetUsage => "getUsage",
             Op::GetSessionUsage => "getSessionUsage",
             Op::ListWorkspaces => "listWorkspaces",
@@ -302,7 +302,6 @@ impl Operation for Op<'_> {
             Op::UploadAgentAvatar { .. } => "POST",
             Op::DisableAgent { .. } => "POST",
             Op::EnableAgent { .. } => "POST",
-            Op::Generate { .. } => "POST",
             Op::ListAgentMcpAttachments { .. } => "GET",
             Op::UpdateAgentMcpAttachment { .. } => "PATCH",
             Op::ListMemories { .. } => "GET",
@@ -311,10 +310,8 @@ impl Operation for Op<'_> {
             Op::GetMemory { .. } => "GET",
             Op::UpdateMemory { .. } => "PATCH",
             Op::ListSessions { .. } => "GET",
-            Op::CreateSessionTurn { .. } => "POST",
             Op::DeleteSession { .. } => "DELETE",
             Op::GetSession { .. } => "GET",
-            Op::ResumeSessionTurn { .. } => "POST",
             Op::ForkSession { .. } => "POST",
             Op::ClaimChatFunctionCall { .. } => "POST",
             Op::ResolveChatFunctionCall { .. } => "POST",
@@ -323,7 +320,6 @@ impl Operation for Op<'_> {
             Op::ListSessionMessages { .. } => "GET",
             Op::StopSessionTurn { .. } => "POST",
             Op::ListToolApprovals { .. } => "GET",
-            Op::ContinueToolApprovals { .. } => "POST",
             Op::ListSkills { .. } => "GET",
             Op::CreateSkill { .. } => "POST",
             Op::UploadSkill { .. } => "POST",
@@ -354,6 +350,10 @@ impl Operation for Op<'_> {
             Op::GetTaskRun { .. } => "GET",
             Op::CancelTaskRun { .. } => "POST",
             Op::ListTaskRunMessages { .. } => "GET",
+            Op::Generate { .. } => "POST",
+            Op::CreateSessionTurn { .. } => "POST",
+            Op::ResumeSessionTurn { .. } => "POST",
+            Op::ContinueToolApprovals { .. } => "POST",
             Op::GetUsage => "GET",
             Op::GetSessionUsage => "POST",
             Op::ListWorkspaces => "GET",
@@ -395,10 +395,6 @@ impl Operation for Op<'_> {
             )),
             Op::EnableAgent { agent_id } => Ok(format!(
                 "/v1/agents/{}/enable",
-                segment(agent_id, "agentId")?
-            )),
-            Op::Generate { agent_id } => Ok(format!(
-                "/v1/agents/{}/generation",
                 segment(agent_id, "agentId")?
             )),
             Op::ListAgentMcpAttachments { agent_id } => Ok(format!(
@@ -449,10 +445,6 @@ impl Operation for Op<'_> {
                 "/v1/agents/{}/sessions",
                 segment(agent_id, "agentId")?
             )),
-            Op::CreateSessionTurn { agent_id } => Ok(format!(
-                "/v1/agents/{}/sessions",
-                segment(agent_id, "agentId")?
-            )),
             Op::DeleteSession {
                 agent_id,
                 session_id,
@@ -462,14 +454,6 @@ impl Operation for Op<'_> {
                 segment(session_id, "sessionId")?
             )),
             Op::GetSession {
-                agent_id,
-                session_id,
-            } => Ok(format!(
-                "/v1/agents/{}/sessions/{}",
-                segment(agent_id, "agentId")?,
-                segment(session_id, "sessionId")?
-            )),
-            Op::ResumeSessionTurn {
                 agent_id,
                 session_id,
             } => Ok(format!(
@@ -542,14 +526,6 @@ impl Operation for Op<'_> {
                 session_id,
             } => Ok(format!(
                 "/v1/agents/{}/sessions/{}/tool-approvals",
-                segment(agent_id, "agentId")?,
-                segment(session_id, "sessionId")?
-            )),
-            Op::ContinueToolApprovals {
-                agent_id,
-                session_id,
-            } => Ok(format!(
-                "/v1/agents/{}/sessions/{}/tool-approvals/continue",
                 segment(agent_id, "agentId")?,
                 segment(session_id, "sessionId")?
             )),
@@ -649,6 +625,30 @@ impl Operation for Op<'_> {
                 "/v1/tasks/{}/runs/{}/messages",
                 segment(task_id, "taskId")?,
                 segment(run_id, "runId")?
+            )),
+            Op::Generate { agent_id } => Ok(format!(
+                "/v1/turns/agents/{}/generation",
+                segment(agent_id, "agentId")?
+            )),
+            Op::CreateSessionTurn { agent_id } => Ok(format!(
+                "/v1/turns/agents/{}/sessions",
+                segment(agent_id, "agentId")?
+            )),
+            Op::ResumeSessionTurn {
+                agent_id,
+                session_id,
+            } => Ok(format!(
+                "/v1/turns/agents/{}/sessions/{}",
+                segment(agent_id, "agentId")?,
+                segment(session_id, "sessionId")?
+            )),
+            Op::ContinueToolApprovals {
+                agent_id,
+                session_id,
+            } => Ok(format!(
+                "/v1/turns/agents/{}/sessions/{}/tool-approvals/continue",
+                segment(agent_id, "agentId")?,
+                segment(session_id, "sessionId")?
             )),
             Op::GetUsage => Ok(String::from("/v1/usage")),
             Op::GetSessionUsage => Ok(String::from("/v1/usage/sessions")),

@@ -53,7 +53,7 @@ fn chat_frames(frames: &[&str]) -> ResponseTemplate {
 
 async fn mount_chat_with(server: &MockServer, call: &str) {
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(chat_with(call))
         .mount(server)
         .await;
@@ -62,7 +62,7 @@ async fn mount_chat_with(server: &MockServer, call: &str) {
 /// Mounts a new-session chat response whose body is `frames` byte-for-byte.
 async fn mount_chat_frames(server: &MockServer, frames: &[&str]) {
     Mock::given(method("POST"))
-        .and(path("/v1/agents/ag_1/sessions"))
+        .and(path("/v1/turns/agents/ag_1/sessions"))
         .respond_with(chat_frames(frames))
         .mount(server)
         .await;
