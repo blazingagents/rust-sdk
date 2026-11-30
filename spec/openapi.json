@@ -7121,6 +7121,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -7310,6 +7338,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -7519,6 +7575,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -7925,6 +8009,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -8162,6 +8274,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -8465,6 +8605,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -8647,6 +8815,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -8971,6 +9167,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -9208,6 +9432,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -9441,6 +9693,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -9698,6 +9978,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -9857,6 +10165,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -10078,6 +10414,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -10276,6 +10640,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -10530,6 +10922,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -10696,6 +11116,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -10957,6 +11405,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -11179,6 +11655,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -11393,6 +11897,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -11592,6 +12124,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -11839,6 +12399,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -12055,6 +12643,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -12275,6 +12891,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -12832,6 +13476,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -13158,6 +13830,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -13371,6 +14071,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -13556,6 +14284,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -13895,6 +14651,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -14103,6 +14887,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -14453,6 +15265,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -14657,6 +15497,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -14906,6 +15774,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -15105,6 +16001,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -15373,6 +16297,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -16250,6 +17202,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -16507,6 +17487,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -16744,6 +17752,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -17365,6 +18401,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -17592,6 +18656,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -17854,6 +18946,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -18110,6 +19230,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -18416,6 +19564,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -18673,6 +19849,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -18915,6 +20119,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -19218,6 +20450,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -19531,6 +20791,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -19767,6 +21055,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -19970,6 +21286,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -20197,6 +21541,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -20496,6 +21868,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -20736,6 +22136,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -21033,6 +22461,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -21644,6 +23100,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -21887,6 +23371,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -22143,6 +23655,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -22369,6 +23909,34 @@
             "x-error-codes": [
               "session_busy",
               "session_turn_unresponsive"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
             ],
             "headers": {
               "Retry-After": {
@@ -22779,6 +24347,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -23057,6 +24653,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -23293,6 +24917,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -23894,6 +25546,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -24229,6 +25909,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -25418,6 +27126,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -25841,6 +27577,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -26103,6 +27867,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -26342,6 +28134,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -26546,6 +28366,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -26765,6 +28613,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -26957,6 +28833,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -27224,6 +29128,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -27474,6 +29406,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -27695,6 +29655,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -27945,6 +29933,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -28148,6 +30164,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -28411,6 +30455,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -28670,6 +30742,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -28892,6 +30992,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -29156,6 +31284,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -29351,6 +31507,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -29535,6 +31719,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -29764,6 +31976,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -30021,6 +32261,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -30209,6 +32477,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -30443,6 +32739,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -30672,6 +32996,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -30854,6 +33206,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -31142,6 +33522,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -31340,6 +33748,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -31579,6 +34015,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -31840,6 +34304,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -32095,6 +34587,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -32381,6 +34901,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -32696,6 +35244,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -32968,6 +35544,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -33182,6 +35786,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -33444,6 +36076,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -34171,6 +36831,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -34547,6 +37235,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -34757,6 +37473,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -35040,6 +37784,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -35274,6 +38046,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -35535,6 +38335,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
@@ -35808,6 +38636,34 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The request failed on our side",
             "x-error-codes": [
@@ -35994,6 +38850,34 @@
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "x-error-codes": [
+              "rate_limited"
+            ],
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way.",
+                  "example": 30
+                },
+                "required": false,
+                "description": "Sent with `session_turn_unresponsive`, and with `rate_limited` when the limit names a wait: the whole seconds to wait before sending the request again. Retrying earlier fails the same way."
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           },
