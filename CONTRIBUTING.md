@@ -136,7 +136,7 @@ Done means every command in the table passes and
 - Never write a test under `src/`. Test through the public API from `tests/`;
   see the test rule above for what to do when a test needs a private value.
 - Comments explain a non-obvious why. Code says what.
-- Breaking changes follow the two-step policy in `AGENTS.md`.
+- Breaking changes follow the one-release, no-compatibility policy in `AGENTS.md`.
 
 ## Releasing
 
@@ -144,7 +144,7 @@ Pushing a `vX.Y.Z` tag is the whole release:
 
 1. In a PR, bump `version` in `Cargo.toml` (run `cargo check` so `Cargo.lock`
    follows) and add a `## X.Y.Z` entry to `CHANGELOG.md`; it becomes the
-   GitHub release notes. A release that deprecates or removes something shows
+   GitHub release notes. A release that removes or renames something shows
    the migration, as `AGENTS.md` requires.
 2. After it merges, tag the merge commit on `main` and push the tag:
    `git tag vX.Y.Z <merge-commit> && git push origin vX.Y.Z`.
