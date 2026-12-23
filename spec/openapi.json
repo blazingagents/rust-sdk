@@ -7707,7 +7707,7 @@
           "chat-connections"
         ],
         "summary": "Create a chat connection",
-        "description": "Connects one of your agents to a Slack app or Telegram bot. Blazing Agents checks the credentials with the chat platform and reads the bot identity from the token before saving, and returns the `webhookUrl` to configure on the platform. Each bot installation belongs to one connection. Slack needs `botToken` and `signingSecret`; Telegram needs only `botToken`. Creating an enabled Telegram connection registers its webhook for you. If that registration fails, the connection is saved disabled and its `webhook_secret` health check fails; fix the bot and call enable. The platform-managed agent cannot be connected.",
+        "description": "Connects one of your agents to a Slack app or Telegram bot. Blazing Agents checks the credentials with the chat platform and reads the bot identity from the token before saving, and returns the `webhookUrl` to configure on the platform. Each bot installation belongs to one connection. Slack needs `botToken` and `signingSecret`; Telegram needs only `botToken`. Creating an enabled Telegram connection registers its webhook for you. If that registration fails, the connection is saved disabled and its `webhook_secret` health check fails; fix the bot and call enable. The platform-managed agent cannot be connected. An agent whose deletion was requested, or a tenant whose scheduled deletion has started, returns `404 not_found`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -8421,7 +8421,7 @@
           "chat-connections"
         ],
         "summary": "Update a chat connection",
-        "description": "Changes a connection's name or configuration. Send `name`, `configuration`, or both, with at least one field to change. Configuration fields must match the connection's platform: Slack accepts `channelIds`, and Telegram accepts `chatIds` and `businessMode`. Changing `businessMode` on an enabled Telegram connection re-registers its webhook. If that fails, your change is still saved and the request returns an error; call enable to retry. You cannot change the agent, platform, or `webhookUrl`.",
+        "description": "Changes a connection's name or configuration. Send `name`, `configuration`, or both, with at least one field to change. Configuration fields must match the connection's platform: Slack accepts `channelIds`, and Telegram accepts `chatIds` and `businessMode`. Changing `businessMode` on an enabled Telegram connection re-registers its webhook. If that fails, your change is still saved and the request returns an error; call enable to retry. If the agent's deletion was requested, or the tenant's scheduled deletion has started, that re-registration returns `404 not_found` and leaves no webhook, and the change stays saved until the deletion removes the connection. You cannot change the agent, platform, or `webhookUrl`.",
         "parameters": [
           {
             "schema": {
@@ -8984,7 +8984,7 @@
           "chat-connections"
         ],
         "summary": "Rotate chat connection credentials",
-        "description": "Replaces a connection's credentials. Send `platform` matching the connection and the complete credentials for the same bot installation: Slack needs `botToken` and `signingSecret`, and Telegram needs `botToken`. The new credentials are checked with the chat platform and must identify the same bot. The enabled state and sessions are kept. For Telegram, Blazing Agents re-registers the webhook with a new secret when the connection is enabled, or when it is disabled and the bot still delivers to it. If that fails, the new credentials are still saved, the `webhook_secret` health check fails, and the request returns an error; call enable to retry. [Manage and troubleshoot](https://docs.blazingagents.com/platform/chat-integrations#manage-and-troubleshoot) covers what happens to running turns and waiting messages.",
+        "description": "Replaces a connection's credentials. Send `platform` matching the connection and the complete credentials for the same bot installation: Slack needs `botToken` and `signingSecret`, and Telegram needs `botToken`. The new credentials are checked with the chat platform and must identify the same bot. The enabled state and sessions are kept. For Telegram, Blazing Agents re-registers the webhook with a new secret when the connection is enabled, or when it is disabled and the bot still delivers to it. If that fails, the new credentials are still saved, the `webhook_secret` health check fails, and the request returns an error; call enable to retry. An agent whose deletion was requested, or a tenant whose scheduled deletion has started, returns `404 not_found`; when that deletion begins while the request runs, the new credentials can stay saved until the deletion removes the connection, and no webhook is left. [Manage and troubleshoot](https://docs.blazingagents.com/platform/chat-integrations#manage-and-troubleshoot) covers what happens to running turns and waiting messages.",
         "parameters": [
           {
             "schema": {
@@ -9892,7 +9892,7 @@
           "chat-connections"
         ],
         "summary": "Enable a chat connection",
-        "description": "Starts accepting new messages. Messages sent while the connection was disabled are not replayed. For Telegram, Blazing Agents registers the webhook first. If the bot already sends updates to a webhook outside Blazing Agents, the request returns `chat_webhook_conflict`; remove that webhook and try again. If registration fails for another reason, the request returns `chat_webhook_registration_failed` and the connection stays disabled. A disable that lands while this request runs wins, and the response shows the connection disabled. The response carries freshly checked `health`.",
+        "description": "Starts accepting new messages. Messages sent while the connection was disabled are not replayed. For Telegram, Blazing Agents registers the webhook first. If the bot already sends updates to a webhook outside Blazing Agents, the request returns `chat_webhook_conflict`; remove that webhook and try again. If registration fails for another reason, the request returns `chat_webhook_registration_failed` and the connection stays disabled. A disable that lands while this request runs wins, and the response shows the connection disabled. The response carries freshly checked `health`. For Telegram, an agent whose deletion was requested, or a tenant whose scheduled deletion has started, returns `404 not_found` and leaves no webhook.",
         "parameters": [
           {
             "schema": {
@@ -13831,7 +13831,7 @@
           "workspaces"
         ],
         "summary": "Update a workspace",
-        "description": "Updates a workspace's name, metadata, or network policy. Send at least one field. `metadata` and `networkPolicy` replace their current values, and `name: null` clears the name. `userId` cannot be changed. If a new network policy switches between `unrestricted` and a restricted mode, a running workspace saves its files and stops; it applies the new policy the next time an agent uses it. A concurrent workspace change can return `409 workspace_busy`; retry after the active work finishes.",
+        "description": "Updates a workspace's name, metadata, or network policy. Send at least one field. `metadata` and `networkPolicy` replace their current values, and `name: null` clears the name. `userId` cannot be changed. If a new network policy switches between `unrestricted` and a restricted mode, a running workspace saves its files and stops; it applies the new policy the next time an agent uses it. That switch returns `409 workspace_busy` while the workspace runs a command, or a background command of a turn that is still running, and a concurrent workspace change returns it too; retry after the active work finishes.",
         "parameters": [
           {
             "schema": {
@@ -24630,7 +24630,7 @@
           "sessions"
         ],
         "summary": "Fork a session at an accepted assistant message",
-        "description": "Copies the conversation through the selected branchable assistant message, inclusive, into an idle Session. Inherits saved agent configuration, metadata and userId. Runs no model or Tool. Workspace files and Memories remain shared and live. Reuse the same Idempotency-Key after uncertain acknowledgement. A different message with that key conflicts; a deleted child returns 410. An earlier accepted message remains eligible while the source is running.",
+        "description": "Copies the conversation through the selected branchable assistant message, inclusive, into an idle Session. Inherits saved agent configuration, metadata and userId. Runs no model or Tool. Workspace files and Memories remain shared and live. Reuse the same Idempotency-Key after uncertain acknowledgement. A different message with that key conflicts; a deleted child returns 410. An earlier accepted message remains eligible while the source is running. Once `DELETE /v1/agents/{agentId}` returns, or the tenant's scheduled deletion has started, the fork returns `404 not_found`.",
         "parameters": [
           {
             "schema": {
