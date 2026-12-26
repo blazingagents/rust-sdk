@@ -23241,7 +23241,8 @@
               "validation_failed",
               "provider_required",
               "prompt_variable_missing",
-              "prompt_variable_unknown"
+              "prompt_variable_unknown",
+              "mcp_connection_discovery_failed"
             ],
             "content": {
               "application/json": {
@@ -33871,7 +33872,8 @@
           "422": {
             "description": "The request was understood but rejected",
             "x-error-codes": [
-              "merchant_customer_not_found"
+              "merchant_customer_not_found",
+              "merchant_credential_invalid"
             ],
             "content": {
               "application/json": {
