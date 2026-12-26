@@ -7351,6 +7351,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -8039,6 +8057,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -8655,6 +8691,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -9223,6 +9277,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "chat_webhook_conflict"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -10534,6 +10606,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -11062,6 +11152,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -11551,6 +11659,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "provider_name_conflict"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -12599,6 +12725,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -13452,6 +13596,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -14066,6 +14228,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "workspace_busy"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -14931,6 +15111,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -15565,6 +15763,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -16080,6 +16296,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "mcp_connection_name_conflict"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -17284,6 +17518,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "description": "The request was understood but rejected",
             "x-error-codes": [
@@ -17843,6 +18095,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -18759,6 +19029,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "admin_agent_managed"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -19976,6 +20264,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "415": {
             "description": "The request body has an unsupported media type",
             "x-error-codes": [
@@ -20898,7 +21204,8 @@
           "413": {
             "description": "The request body is too large",
             "x-error-codes": [
-              "skill_uncompressed_too_large"
+              "skill_uncompressed_too_large",
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -21246,7 +21553,8 @@
           "413": {
             "description": "The request body is too large",
             "x-error-codes": [
-              "skill_uncompressed_too_large"
+              "skill_uncompressed_too_large",
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -22363,7 +22671,8 @@
           "413": {
             "description": "The request body is too large",
             "x-error-codes": [
-              "skill_uncompressed_too_large"
+              "skill_uncompressed_too_large",
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -22994,6 +23303,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -23341,6 +23668,24 @@
               "agent_deleting",
               "mcp_connection_needs_auth",
               "tenant_deleting"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -24938,6 +25283,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -25854,6 +26217,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -26163,6 +26544,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "function_call_conflict"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -26553,6 +26952,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -26923,6 +27340,24 @@
               "agent_deleting",
               "tenant_deleting",
               "mcp_connection_needs_auth"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -27334,6 +27769,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
                 }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
               }
             }
           },
@@ -28258,6 +28711,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -28544,6 +29015,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -30157,6 +30646,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -30704,6 +31211,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -31228,24 +31753,6 @@
               }
             }
           },
-          "404": {
-            "description": "The resource was not found",
-            "x-error-codes": [
-              "not_found"
-            ],
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              }
-            }
-          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -31529,6 +32036,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -32091,6 +32616,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -32812,6 +33355,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "422": {
             "description": "The request was understood but rejected",
             "x-error-codes": [
@@ -33090,6 +33651,24 @@
             "description": "The request conflicts with the resource's current state",
             "x-error-codes": [
               "merchant_account_mismatch"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -33855,6 +34434,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
@@ -36781,6 +37378,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -37587,6 +38202,24 @@
               }
             }
           },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "x-error-codes": [
@@ -38253,6 +38886,24 @@
             "description": "The resource was not found",
             "x-error-codes": [
               "not_found"
+            ],
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large",
+            "x-error-codes": [
+              "invalid_request"
             ],
             "content": {
               "application/json": {
